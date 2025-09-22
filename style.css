@@ -1,0 +1,127 @@
+/* Importing a Google Font for a more elegant look */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:wght@400;700&display=swap');
+
+body {
+    font-family: 'Lora', serif;
+    background-color: #fce4ec; /* Light pink background */
+    color: #4a148c; /* Deep purple text */
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevents horizontal scroll from animations */
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3em;
+    color: #880e4f; /* Darker pink for headings */
+    margin-bottom: 10px;
+    animation: fadeInUp 1s ease-out; /* Main heading animation */
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    box-sizing: border-box;
+    transition: opacity 1s ease-in-out;
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- ANIMATIONS --- */
+/* Animation for text that fades in and slides up */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animation for the intro image to zoom in on load */
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Animation for the button to pulse gently */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* --- ELEMENT STYLES & ANIMATIONS --- */
+.intro-image-container {
+    margin-top: 20px;
+}
+
+.intro-image {
+    max-width: 80%;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    animation: zoomIn 1.5s ease-out forwards;
+}
+
+.animated-text {
+    animation: fadeInUp 1s ease-out;
+}
+.animated-text:nth-child(2) { animation-delay: 0.5s; }
+.animated-text:nth-child(3) { animation-delay: 1s; }
+.animated-text:nth-child(4) { animation-delay: 1.5s; }
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease-in-out; /* For hover effect */
+}
+.gallery-item img:hover {
+    transform: scale(1.05); /* Enlarge on hover */
+}
+
+.next-button {
+    display: inline-block;
+    background-color: #e91e63; /* Pink button */
+    color: #fff;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 50px;
+    margin-top: 30px;
+    font-size: 1.2em;
+    font-weight: bold;
+    transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    animation: pulse 2s infinite; /* Gentle pulsing effect */
+}
+
+.next-button:hover {
+    transform: scale(1.1); /* Bigger scale on hover */
+    background-color: #c2185b; /* Darker pink on hover */
+    animation: none; /* Stop the pulse on hover */
+}
+
